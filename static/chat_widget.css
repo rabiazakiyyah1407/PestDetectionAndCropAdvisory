@@ -1,0 +1,159 @@
+/* =============== CHAT ICON =============== */
+#krishi-icon {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: linear-gradient(45deg, #2ecc71, #27ae60);
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+
+  animation: bounceIn 0.9s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+#krishi-icon:hover {
+  transform: scale(1.1);
+  transition: 0.25s;
+}
+
+/* =============== CHAT WINDOW =============== */
+#krishi-window {
+  position: fixed;
+  right: 24px;
+  bottom: 96px;
+  width: 360px;
+  max-height: 70vh;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  transform: scale(0.8);
+  opacity: 0;
+  pointer-events: none;
+
+  transition: 0.35s ease;
+}
+
+/* SHOW WINDOW ANIMATION */
+#krishi-window.show {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =============== HEADER =============== */
+#krishi-window .header {
+  background: #27ae60;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+#krishi-close {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#krishi-close:hover {
+  transform: scale(1.2);
+}
+
+/* =============== CHAT BODY =============== */
+#krishi-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  background: #f8fff8;
+}
+
+.msg {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  max-width: 80%;
+
+  animation: fadeMessage 0.4s ease;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadeMessage {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg.user {
+  background: #e6f4ff;
+  margin-left: auto;
+}
+
+.msg.bot {
+  background: #e9ffe9;
+  margin-right: auto;
+}
+
+/* =============== CONTROLS =============== */
+.controls {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+
+.controls input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.controls button {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #27ae60;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.controls button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(39,174,96,0.4);
+}
+
+/* MIC BUTTON ANIMATION */
+#krishi-mic {
+  animation: pulseMic 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseMic {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}

@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.db
+*.h5
+dataset/
+__pycache__/

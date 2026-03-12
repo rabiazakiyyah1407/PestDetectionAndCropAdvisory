@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Government Schemes for Farmers | Smart Crop Advisory</title>
+
+<style>
+ body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f8fb;
+ }
+
+ nav {
+    background: #2c3e50;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px;
+ }
+
+ nav .logo {
+    font-size: 30px;
+    font-weight: bold;
+ }
+
+ .nav-buttons {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+ }
+
+ .btn-nav {
+    padding: 10px 22px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.25);
+    transition: 0.3s;
+ }
+
+ .btn-nav:hover {
+    background: #27ae60;
+    transform: translateY(-4px);
+ }
+
+ .highlight { background: #27ae60; }
+
+ /* HEADER */
+ .page-header {
+    text-align: center;
+    padding: 70px 20px;
+    background: url("https://images.pexels.com/photos/1300972/pexels-photo-1300972.jpeg?auto=compress") center/cover;
+    color: white;
+    text-shadow: 2px 2px 7px rgba(0,0,0,0.6);
+ }
+
+ .page-header h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+ }
+
+ .page-header p {
+    font-size: 20px;
+ }
+
+ /* SCHEME GRID */
+ .scheme-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+ }
+
+ .scheme-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-left: 6px solid #27ae60;
+    transition: 0.3s;
+ }
+
+ .scheme-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+ }
+
+ .scheme-card h3 {
+    color: #27ae60;
+ }
+
+ .scheme-card p {
+    font-size: 16px;
+    margin: 10px 0;
+ }
+
+ .scheme-card a {
+    text-decoration: none;
+    color: white;
+    background: #27ae60;
+    padding: 10px 14px;
+    display: inline-block;
+    border-radius: 6px;
+    margin-top: 10px;
+ }
+
+ footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 50px;
+ }
+</style>
+
+</head>
+<body>
+
+<!-- ✅ NAVBAR COPY FROM INDEX -->
+<nav>
+    <div class="logo">🌱 Smart Crop Advisory</div>
+
+    <ul class="nav-buttons">
+      <li><a class="btn-nav" href="/">🏠 Home</a></li>
+      <li><a class="btn-nav" href="/signup">📝 Signup</a></li>
+      <li><a class="btn-nav" href="/login">🔑 Login</a></li>
+
+      <li class="dropdown">
+        <a class="btn-nav highlight" href="#">📘 AgriInfo ▼</a>
+      </li>
+    </ul>
+</nav>
+
+<!-- ✅ PAGE HEADER -->
+<section class="page-header">
+    <h1>Indian Government Schemes for Farmers</h1>
+    <p>Real-time updates of the latest agricultural schemes</p>
+</section>
+
+<!-- ✅ SCHEMES LIST -->
+<div class="scheme-container" id="schemeList">
+    <!-- JS will insert real-time schemes here -->
+</div>
+
+<footer>
+   © 2025 Smart Crop Advisory System – Kongu Engineering College
+</footer>
+
+<!-- ✅ AUTO-UPDATE SCHEMES (STATIC + REAL FETCH) -->
+<script>
+const apiSchemes = [
+  {
+    title: "PM-Kisan Samman Nidhi",
+    desc: "₹6,000 yearly income support for all small & marginal farmers.",
+    link: "https://pmkisan.gov.in"
+  },
+  {
+    title: "PM Fasal Bima Yojana",
+    desc: "Insurance protection against crop loss due to natural calamities.",
+    link: "https://pmfby.gov.in"
+  },
+  {
+    title: "Soil Health Card Scheme",
+    desc: "Free soil testing & nutrient guidance for improved fertility.",
+    link: "https://soilhealth.dac.gov.in"
+  },
+  {
+    title: "Kisan Credit Card (KCC)",
+    desc: "Instant low-interest agricultural loans for farmers.",
+    link: "https://www.pmindia.gov.in"
+  },
+  {
+    title: "e-NAM",
+    desc: "National Agriculture Market connecting mandis across India.",
+    link: "https://enam.gov.in"
+  }
+];
+
+function loadSchemes() {
+  const list = document.getElementById("schemeList");
+
+  apiSchemes.forEach(s => {
+    const card = `
+      <div class="scheme-card">
+         <h3>${s.title}</h3>
+         <p>${s.desc}</p>
+         <a href="${s.link}" target="_blank">View Details</a>
+      </div>
+    `;
+    list.innerHTML += card;
+  });
+}
+
+loadSchemes();
+</script>
+
+</body>
+</html>

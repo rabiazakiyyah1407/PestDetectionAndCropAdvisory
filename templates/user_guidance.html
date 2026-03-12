@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guidance | Smart Crop Advisory System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: #f4faf4;
+      color: #2e3d2f;
+    }
+    header {
+      background: #2b7a3d;
+      padding: 25px;
+      color: white;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .accordion {
+      margin: 20px 0;
+    }
+
+    .accordion-item {
+      background: #ffffff;
+      border-radius: 14px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .accordion-header {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 600;
+      background: #e8f5e9;
+    }
+
+    .accordion-icon {
+      font-size: 22px;
+      transition: transform 0.3s;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 22px;
+      font-size: 16px;
+      line-height: 1.6;
+      transition: max-height 0.4s ease;
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+      padding-bottom: 18px;
+    }
+
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .workflow-diagram {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .workflow-diagram img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      background: #1f4f29;
+      color: white;
+      padding: 18px;
+      text-align: center;
+      margin-top: 45px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header data-aos="fade-down">User Guidance & Workflow</header>
+
+<div class="container">
+
+  <p style="font-size: 18px; text-align: center; margin-bottom: 30px;" data-aos="fade-up">
+    Learn how the Smart Crop Advisory System transforms your inputs into AI-powered agricultural recommendations.
+  </p>
+
+  <div class="accordion">
+
+    <div class="accordion-item" data-aos="fade-up" data-aos-delay="100">
+      <div class="accordion-header">
+        <span><i class="fa-solid fa-keyboard"></i> 1. Input Collection</span>
+        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+      </div>
+      <div class="accordion-content">
+        Farmers can enter soil data, type text queries, speak using voice input, or upload pest/disease images. The system collects and prepares this input for further processing.
+      </div>
+    </div>
+
+    <div class="accordion-item" data-aos="fade-up" data-aos-delay="200">
+      <div class="accordion-header">
+        <span><i class="fa-solid fa-gears"></i> 2. Processing & Validation</span>
+        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+      </div>
+      <div class="accordion-content">
+        The Application Logic Layer validates the user inputs and then routes them to the appropriate AI module for further analysis.
+      </div>
+    </div>
+
+    <div class="accordion-item" data-aos="fade-up" data-aos-delay="300">
+      <div class="accordion-header">
+        <span><i class="fa-solid fa-brain"></i> 3. AI Analysis Engine</span>
+        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+      </div>
+      <div class="accordion-content">
+        The AI Layer analyzes data to:
+        <ul>
+          <li>Recommend the most suitable crops based on soil and weather conditions</li>
+          <li>Detect pests from uploaded images and suggest effective treatments</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item" data-aos="fade-up" data-aos-delay="400">
+      <div class="accordion-header">
+        <span><i class="fa-solid fa-chart-column"></i> 4. Dashboard Result Display</span>
+        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+      </div>
+      <div class="accordion-content">
+        The system retrieves AI results and displays them on a clean, user-friendly dashboard that presents insights in a simple format.
+      </div>
+    </div>
+
+    <div class="accordion-item" data-aos="fade-up" data-aos-delay="500">
+      <div class="accordion-header">
+        <span><i class="fa-solid fa-robot"></i> 5. AI Chatbot Assistance</span>
+        <i class="fa-solid fa-chevron-down accordion-icon"></i>
+      </div>
+      <div class="accordion-content">
+        The AI Chatbot helps farmers ask follow-up questions, get clarifications, and use voice-assisted AI support for better decision-making.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="workflow-diagram" data-aos="zoom-in">
+    <h2>System Workflow Diagram</h2>
+    <p>An intuitive visual representation of how your inputs travel through the system.</p>
+    <img src="/static/workflow.png" alt="System Workflow" />
+  </div>
+
+</div>
+
+<footer>
+  © 2025 Smart Crop Advisory System | AI for Smarter Farming
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  const items = document.querySelectorAll('.accordion-item');
+  items.forEach(item => {
+    item.querySelector('.accordion-header').addEventListener('click', () => {
+      item.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Trends</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f8fb;
+      color: #2c3e50;
+    }
+    nav {
+      background: #2c3e50;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 40px;
+      align-items: center;
+    }
+    nav a { color: white; margin-left: 20px; text-decoration: none; }
+    nav a:hover { color: #27ae60; }
+    h1 { text-align: center; margin: 30px 0; }
+    .market-container {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0 20px 50px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card h3 { color: #27ae60; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">🌱 Smart Crop Advisory</div>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="market_trends.html">Market Trends</a>
+    </div>
+  </nav>
+
+  <h1>Market Trends</h1>
+
+  <div class="market-container" id="marketContainer">
+    <!-- Market data cards will appear here -->
+  </div>
+
+  <script>
+    async function fetchMarketTrends() {
+      try {
+        const response = await fetch("http://localhost:3000/market"); // Replace with your API endpoint
+        const data = await response.json();
+
+        const container = document.getElementById("marketContainer");
+        container.innerHTML = ""; // Clear previous data
+
+        data.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <h3>${item.crop}</h3>
+            <p>Price: ₹${item.price}</p>
+            <p>Location: ${item.market}</p>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        console.error("Error fetching market data:", err);
+      }
+    }
+
+    // Fetch data on page load
+    fetchMarketTrends();
+  </script>
+
+</body>
+</html>

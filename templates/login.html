@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Login – Smart Crop Advisory</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #b9eac7, #8dd8b0);
+        }
+
+        .container {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 40px 30px;
+            border-radius: 18px;
+            box-shadow: 0px 10px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1f6b2e;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        /* ✅ Reduced input box width */
+        .input-wrapper {
+            width: 80%;
+            margin: auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            border: 1.5px solid #a9c9b5;
+            margin-bottom: 16px;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #1f6b2e;
+            outline: none;
+            box-shadow: 0 0 6px rgba(31, 107, 46, 0.3);
+        }
+
+        button {
+            width: 80%;
+            display: block;
+            margin: 10px auto;
+            padding: 14px;
+            font-size: 17px;
+            background: linear-gradient(90deg, #2f8f46, #1f6b2e);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #276f38, #164f22);
+        }
+
+        .bottom-text {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        a {
+            color: #1f6b2e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <form class="container" action="/login" method="POST">
+        <h2>Farmer Login</h2>
+
+        <div class="input-wrapper">
+            <input type="text" name="phone" placeholder="Enter your mobile number" required>
+            <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit">Login</button>
+
+        <p class="bottom-text">
+            New farmer? <a href="/signup">Create Account</a>
+        </p>
+    </form>
+</body>
+</html>
